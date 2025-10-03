@@ -22,4 +22,9 @@ public class Product
     public ICollection<OrderItem>? OrderItems { get; set; }
     [ValidateNever]
     public ICollection<ProductIngredient>? ProductIngredients { get; set; }
+
+    public Product()
+    {
+        ProductIngredients = new List<ProductIngredient>();
+    }
 }
