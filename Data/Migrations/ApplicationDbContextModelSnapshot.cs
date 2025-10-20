@@ -74,80 +74,6 @@ namespace RestaurantMVC251002.Data.Migrations
                     b.ToTable("AspNetRoleClaims", (string)null);
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<int>("AccessFailedCount")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Discriminator")
-                        .IsRequired()
-                        .HasMaxLength(21)
-                        .HasColumnType("nvarchar(21)");
-
-                    b.Property<string>("Email")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<bool>("EmailConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("LockoutEnabled")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTimeOffset?>("LockoutEnd")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("NormalizedEmail")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<string>("NormalizedUserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<string>("PasswordHash")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PhoneNumber")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("PhoneNumberConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("SecurityStamp")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("TwoFactorEnabled")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("UserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("NormalizedEmail")
-                        .HasDatabaseName("EmailIndex");
-
-                    b.HasIndex("NormalizedUserName")
-                        .IsUnique()
-                        .HasDatabaseName("UserNameIndex")
-                        .HasFilter("[NormalizedUserName] IS NOT NULL");
-
-                    b.ToTable("AspNetUsers", (string)null);
-
-                    b.HasDiscriminator().HasValue("IdentityUser");
-
-                    b.UseTphMappingStrategy();
-                });
-
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
                     b.Property<int>("Id")
@@ -233,6 +159,71 @@ namespace RestaurantMVC251002.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("RestaurantMVC251002.Models.ApplicationUser", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", (string)null);
+                });
+
             modelBuilder.Entity("RestaurantMVC251002.Models.Category", b =>
                 {
                     b.Property<int>("CategoryId")
@@ -250,6 +241,33 @@ namespace RestaurantMVC251002.Data.Migrations
                     b.HasKey("CategoryId");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            CategoryId = 1,
+                            Name = "Appetizer"
+                        },
+                        new
+                        {
+                            CategoryId = 2,
+                            Name = "Entree"
+                        },
+                        new
+                        {
+                            CategoryId = 3,
+                            Name = "Side Dish"
+                        },
+                        new
+                        {
+                            CategoryId = 4,
+                            Name = "Dessert"
+                        },
+                        new
+                        {
+                            CategoryId = 5,
+                            Name = "Beverage"
+                        });
                 });
 
             modelBuilder.Entity("RestaurantMVC251002.Models.Ingredient", b =>
@@ -266,6 +284,83 @@ namespace RestaurantMVC251002.Data.Migrations
                     b.HasKey("IngredientId");
 
                     b.ToTable("Ingredients");
+
+                    b.HasData(
+                        new
+                        {
+                            IngredientId = 1,
+                            Name = "ground beef"
+                        },
+                        new
+                        {
+                            IngredientId = 2,
+                            Name = "hamburger bun"
+                        },
+                        new
+                        {
+                            IngredientId = 3,
+                            Name = "lettuce"
+                        },
+                        new
+                        {
+                            IngredientId = 4,
+                            Name = "cheddar cheese"
+                        },
+                        new
+                        {
+                            IngredientId = 5,
+                            Name = "onion slice"
+                        },
+                        new
+                        {
+                            IngredientId = 6,
+                            Name = "pickle"
+                        },
+                        new
+                        {
+                            IngredientId = 7,
+                            Name = "bacon"
+                        },
+                        new
+                        {
+                            IngredientId = 8,
+                            Name = "ketchup"
+                        },
+                        new
+                        {
+                            IngredientId = 9,
+                            Name = "mustard"
+                        },
+                        new
+                        {
+                            IngredientId = 10,
+                            Name = "mayonnaise"
+                        },
+                        new
+                        {
+                            IngredientId = 11,
+                            Name = "jalapeno"
+                        },
+                        new
+                        {
+                            IngredientId = 12,
+                            Name = "chicken breast"
+                        },
+                        new
+                        {
+                            IngredientId = 13,
+                            Name = "fish fingers"
+                        },
+                        new
+                        {
+                            IngredientId = 14,
+                            Name = "egg"
+                        },
+                        new
+                        {
+                            IngredientId = 15,
+                            Name = "tomato"
+                        });
                 });
 
             modelBuilder.Entity("RestaurantMVC251002.Models.Order", b =>
@@ -353,6 +448,38 @@ namespace RestaurantMVC251002.Data.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            ProductId = 1,
+                            CategoryId = 2,
+                            Description = "classic hamburger with beef",
+                            ImageUrl = "https://placehold.co/150?text=no+photos+yet",
+                            Name = "Beefburger",
+                            Price = 3.65m,
+                            Stock = 100
+                        },
+                        new
+                        {
+                            ProductId = 2,
+                            CategoryId = 2,
+                            Description = "fish main course",
+                            ImageUrl = "https://placehold.co/150?text=no+photos+yet",
+                            Name = "Fish burger",
+                            Price = 4.59m,
+                            Stock = 50
+                        },
+                        new
+                        {
+                            ProductId = 3,
+                            CategoryId = 2,
+                            Description = "light main course with poultry",
+                            ImageUrl = "https://placehold.co/150?text=no+photos+yet",
+                            Name = "Chicken burger",
+                            Price = 6.60m,
+                            Stock = 80
+                        });
                 });
 
             modelBuilder.Entity("RestaurantMVC251002.Models.ProductIngredient", b =>
@@ -368,13 +495,98 @@ namespace RestaurantMVC251002.Data.Migrations
                     b.HasIndex("IngredientId");
 
                     b.ToTable("ProductIngredients");
-                });
 
-            modelBuilder.Entity("RestaurantMVC251002.Models.ApplicationUser", b =>
-                {
-                    b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityUser");
-
-                    b.HasDiscriminator().HasValue("ApplicationUser");
+                    b.HasData(
+                        new
+                        {
+                            ProductId = 1,
+                            IngredientId = 1
+                        },
+                        new
+                        {
+                            ProductId = 1,
+                            IngredientId = 2
+                        },
+                        new
+                        {
+                            ProductId = 1,
+                            IngredientId = 3
+                        },
+                        new
+                        {
+                            ProductId = 1,
+                            IngredientId = 5
+                        },
+                        new
+                        {
+                            ProductId = 1,
+                            IngredientId = 6
+                        },
+                        new
+                        {
+                            ProductId = 1,
+                            IngredientId = 8
+                        },
+                        new
+                        {
+                            ProductId = 1,
+                            IngredientId = 10
+                        },
+                        new
+                        {
+                            ProductId = 1,
+                            IngredientId = 15
+                        },
+                        new
+                        {
+                            ProductId = 2,
+                            IngredientId = 2
+                        },
+                        new
+                        {
+                            ProductId = 2,
+                            IngredientId = 3
+                        },
+                        new
+                        {
+                            ProductId = 2,
+                            IngredientId = 10
+                        },
+                        new
+                        {
+                            ProductId = 2,
+                            IngredientId = 13
+                        },
+                        new
+                        {
+                            ProductId = 2,
+                            IngredientId = 14
+                        },
+                        new
+                        {
+                            ProductId = 3,
+                            IngredientId = 2
+                        },
+                        new
+                        {
+                            ProductId = 3,
+                            IngredientId = 3
+                        },
+                        new
+                        {
+                            ProductId = 3,
+                            IngredientId = 10
+                        },
+                        new
+                        {
+                            ProductId = 3,
+                            IngredientId = 12
+                        },
+                        new
+                        {
+                            ProductId = 3,
+                            IngredientId = 15
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -388,7 +600,7 @@ namespace RestaurantMVC251002.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("RestaurantMVC251002.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -397,7 +609,7 @@ namespace RestaurantMVC251002.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("RestaurantMVC251002.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -412,7 +624,7 @@ namespace RestaurantMVC251002.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("RestaurantMVC251002.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -421,7 +633,7 @@ namespace RestaurantMVC251002.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("RestaurantMVC251002.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -486,6 +698,11 @@ namespace RestaurantMVC251002.Data.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("RestaurantMVC251002.Models.ApplicationUser", b =>
+                {
+                    b.Navigation("Orders");
+                });
+
             modelBuilder.Entity("RestaurantMVC251002.Models.Category", b =>
                 {
                     b.Navigation("Products");
@@ -506,11 +723,6 @@ namespace RestaurantMVC251002.Data.Migrations
                     b.Navigation("OrderItems");
 
                     b.Navigation("ProductIngredients");
-                });
-
-            modelBuilder.Entity("RestaurantMVC251002.Models.ApplicationUser", b =>
-                {
-                    b.Navigation("Orders");
                 });
 #pragma warning restore 612, 618
         }
