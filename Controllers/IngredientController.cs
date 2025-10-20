@@ -17,5 +17,35 @@ namespace RestaurantMVC251002.Controllers
         {
             return View(await ingredients.GetAllAsync());
         }
+
+        public async Task<IActionResult> Details(int id)
+        {
+            return View(await ingredients.GetByIdAsync(id, new() { Includes = "ProductIngredients.Product" }));
+        }
+
+        [HttpGet]
+        public IActionResult Create() => View();
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("IngredientId, Name")] Ingredient ingredient)
+        {
+            if (ModelState.IsValid)
+            {
+                await ingredients.AddAsync(ingredient);
+                return RedirectToAction("Index");
+            }
+            return View(ingredient);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id) =>
+            View(await ingredients.GetByIdAsync(id, new() { Includes = "ProductIngredients.Product" }));
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(Ingredient ingredient)
+        {
+            await ingredients.DeleteAsync(ingredient.IngredientId);
+            return RedirectToAction("Index");
+        }
     }
 }
